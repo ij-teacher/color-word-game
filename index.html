@@ -6,27 +6,27 @@
 <title>顏色字遊戲 · Color Word Game</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#111827;color:#f9fafb;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:16px}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f8fafc;color:#111827;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:16px}
 main{width:100%;max-width:480px;flex:1;display:flex;flex-direction:column}
 h1{font-size:1.5rem;margin:8px 0 4px;text-align:center}
-.sub{text-align:center;color:#d1d5db;margin:0 0 16px}
-.card{background:#1f2937;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sub{text-align:center;color:#4b5563;margin:0 0 16px}
+.card{background:#ffffff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(15,23,42,.12)}
 .hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;font-weight:700}
-.hud div{background:#1f2937;border-radius:12px;padding:8px 12px;flex:1;text-align:center}
-.hud small{display:block;color:#9ca3af;font-weight:600}
+.hud div{background:#ffffff;border-radius:12px;padding:8px 12px;flex:1;text-align:center}
+.hud small{display:block;color:#6b7280;font-weight:600}
 #word{font-size:7rem;font-weight:900;text-align:center;line-height:1.15;margin:18px 0 6px;min-height:8.5rem}
 #feedback{text-align:center;min-height:1.6rem;font-weight:800;font-size:1.1rem;margin-bottom:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{font:inherit;border:0;border-radius:16px;cursor:pointer}
-.choice{padding:18px 10px;font-size:1.6rem;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px}
+.choice{padding:18px 10px;font-size:1.6rem;font-weight:900;color:#111827;display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px}
 .choice:active{transform:scale(.97)}
-.swatch{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.85);flex:none}
+.swatch{width:26px;height:26px;border-radius:50%;border:3px solid rgba(17,24,39,.25);flex:none}
 .primary{background:#2563eb;color:#fff;font-size:1.3rem;font-weight:900;padding:16px 28px;width:100%}
-.secondary{background:#374151;color:#fff;font-weight:800;padding:14px 20px;width:100%;margin-top:10px}
+.secondary{background:#e5e7eb;color:#111827;font-weight:800;padding:14px 20px;width:100%;margin-top:10px}
 .hidden{display:none!important}
 .result{font-size:1.2rem;line-height:1.9;text-align:center}
-a{color:#93c5fd}
-footer{text-align:center;color:#9ca3af;font-size:.9rem;margin-top:16px}
+a{color:#2563eb}
+footer{text-align:center;color:#6b7280;font-size:.9rem;margin-top:16px}
 </style>
 </head>
 <body>
@@ -36,7 +36,7 @@ footer{text-align:center;color:#9ca3af;font-size:.9rem;margin-top:16px}
 
 <section id="start" class="card">
 <p style="font-size:1.15rem;line-height:1.8"><strong>玩法：</strong>畫面會出現一個顏色字，但字的顏色和意思不一樣。請點選<strong>字的顏色</strong>，不要點字的意思！</p>
-<p style="line-height:1.7;color:#d1d5db">Example: if you see <strong style="color:#3b82f6">紅</strong>, tap <strong>藍</strong> (blue), because the ink is blue.</p>
+<p style="line-height:1.7;color:#4b5563">Example: if you see <strong style="color:#3b82f6">紅</strong>, tap <strong>藍</strong> (blue), because the ink is blue.</p>
 <p style="line-height:1.7">⏱ 60 秒 · 答對得分 · 連續答對有連擊加分</p>
 <button class="primary" id="startBtn">開始遊戲 Start</button>
 </section>
@@ -68,7 +68,7 @@ var COLORS=[
  {name:'黑',en:'black',hex:'#111111'},
  {name:'橙',en:'orange',hex:'#f97316'},
  {name:'藍',en:'blue',hex:'#3b82f6'},
- {name:'黃',en:'yellow',hex:'#eab308'},
+ {name:'黃',en:'yellow',hex:'#ca8a04'},
  {name:'綠',en:'green',hex:'#22c55e'},
  {name:'紫',en:'purple',hex:'#a855f7'},
  {name:'棕',en:'brown',hex:'#92400e'}
@@ -87,7 +87,7 @@ function nextQuestion(){
  var box=$('choices');box.innerHTML='';
  options.forEach(function(c){
   var b=document.createElement('button');
-  b.className='choice';b.style.background='#374151';
+  b.className='choice';b.style.background='#e5e7eb';
   b.innerHTML='<span class="swatch" style="background:'+c.hex+'"></span>'+c.name;
   b.setAttribute('aria-label',c.name+' '+c.en);
   b.onclick=function(){choose(c,b)};
@@ -100,12 +100,12 @@ function choose(c,btn){
  if(c===answer){
   correct++;streak++;bestStreak=Math.max(bestStreak,streak);
   var pts=10+Math.min(streak-1,10)*2;score+=pts;
-  fb.textContent='✅ 答對了！+'+pts;fb.style.color='#4ade80';
-  btn.style.background='#166534';
+  fb.textContent='✅ 答對了！+'+pts;fb.style.color='#15803d';
+  btn.style.background='#bbf7d0';
  }else{
   streak=0;
-  fb.textContent='❌ 是「'+answer.name+'」才對';fb.style.color='#f87171';
-  btn.style.background='#7f1d1d';
+  fb.textContent='❌ 是「'+answer.name+'」才對';fb.style.color='#dc2626';
+  btn.style.background='#fecaca';
  }
  $('score').textContent=score;$('streak').textContent=streak;
  setTimeout(nextQuestion,650);
