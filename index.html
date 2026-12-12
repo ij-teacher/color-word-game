@@ -6,27 +6,30 @@
 <title>顏色字遊戲 · Color Word Game</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f8fafc;color:#111827;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:16px}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#eff6ff 0%,#fdf2f8 55%,#fff7ed 100%);color:#111827;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:20px 16px}
 main{width:100%;max-width:480px;flex:1;display:flex;flex-direction:column}
-h1{font-size:1.5rem;margin:8px 0 4px;text-align:center}
-.sub{text-align:center;color:#4b5563;margin:0 0 16px}
-.card{background:#ffffff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(15,23,42,.12)}
-.hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;font-weight:700}
-.hud div{background:#ffffff;border-radius:12px;padding:8px 12px;flex:1;text-align:center}
-.hud small{display:block;color:#6b7280;font-weight:600}
-#word{font-size:7rem;font-weight:900;text-align:center;line-height:1.15;margin:18px 0 6px;min-height:8.5rem}
-#feedback{text-align:center;min-height:1.6rem;font-weight:800;font-size:1.1rem;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{font:inherit;border:0;border-radius:16px;cursor:pointer}
-.choice{padding:18px 10px;font-size:2.2rem;font-weight:400;color:#111827;display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px}
-.choice:active{transform:scale(.97)}
-.swatch{width:26px;height:26px;border-radius:50%;border:3px solid rgba(17,24,39,.25);flex:none}
-.primary{background:#2563eb;color:#fff;font-size:1.3rem;font-weight:900;padding:16px 28px;width:100%}
-.secondary{background:#e5e7eb;color:#111827;font-weight:800;padding:14px 20px;width:100%;margin-top:10px}
+h1{font-size:2rem;margin:10px 0 2px;text-align:center;letter-spacing:.04em}
+.sub{text-align:center;color:#6b7280;margin:0 0 18px;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;font-weight:700}
+.card{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:24px;box-shadow:0 20px 45px rgba(99,102,241,.16),0 4px 14px rgba(15,23,42,.06)}
+.hud{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;font-weight:700}
+.hud div{background:rgba(255,255,255,.92);border-radius:18px;padding:10px 12px;flex:1;text-align:center;box-shadow:0 8px 20px rgba(99,102,241,.12);font-size:1.15rem}
+.hud small{display:block;color:#9ca3af;font-weight:700;font-size:.72rem;letter-spacing:.08em;margin-bottom:2px}
+#word{font-size:7.5rem;font-weight:900;text-align:center;line-height:1.15;margin:14px 0 4px;min-height:8.8rem;text-shadow:0 6px 24px rgba(15,23,42,.10)}
+#feedback{text-align:center;min-height:1.7rem;font-weight:800;font-size:1.05rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{font:inherit;border:0;border-radius:20px;cursor:pointer;transition:transform .08s ease,box-shadow .15s ease,background .15s ease}
+.choice{padding:20px 10px;font-size:2.2rem;font-weight:400;color:#111827;display:flex;align-items:center;justify-content:center;gap:12px;min-height:80px;box-shadow:0 6px 16px rgba(15,23,42,.08);border:2px solid transparent}
+.choice:active{transform:scale(.96)}
+.swatch{width:28px;height:28px;border-radius:50%;border:3px solid rgba(17,24,39,.18);flex:none;box-shadow:inset 0 -3px 6px rgba(0,0,0,.18)}
+.primary{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;font-size:1.3rem;font-weight:900;padding:18px 28px;width:100%;box-shadow:0 14px 30px rgba(99,102,241,.35)}
+.primary:active{transform:scale(.98)}
+.secondary{background:#eef2ff;color:#111827;font-weight:800;padding:14px 20px;width:100%;margin-top:10px}
+.modeBtn{border-radius:18px;line-height:1.5;box-shadow:0 6px 16px rgba(15,23,42,.07)}
+.modeBtn small{font-weight:600;opacity:.75}
 .hidden{display:none!important}
-.result{font-size:1.2rem;line-height:1.9;text-align:center}
-a{color:#2563eb}
-footer{text-align:center;color:#6b7280;font-size:.9rem;margin-top:16px}
+.result{font-size:1.2rem;line-height:2;text-align:center}
+a{color:#6366f1;text-decoration:none;font-weight:600}
+footer{text-align:center;color:#9ca3af;font-size:.9rem;margin-top:18px}
 </style>
 </head>
 <body>
@@ -91,7 +94,7 @@ function nextQuestion(){
  var box=$('choices');box.innerHTML='';
  options.forEach(function(c){
   var b=document.createElement('button');
-  b.className='choice';b.style.background='#e5e7eb';
+  b.className='choice';b.style.background='#f8fafc';
   b.innerHTML=advanced?c.name:'<span class="swatch" style="background:'+c.hex+'"></span>'+c.name;
   b.setAttribute('aria-label',c.name+' '+c.en);
   b.onclick=function(){choose(c,b)};
@@ -133,9 +136,9 @@ function endGame(){
  $('result').innerHTML='分數 Score：<strong>'+score+'</strong><br>答對 Correct：'+correct+' / '+total+'（'+acc+'%）<br>平均反應 Average speed：'+avg+' 秒<br>總時間 Total time：'+elapsed+' 秒<br>最高連擊 Best streak：'+bestStreak+'<br>最佳分數 Best score：'+best;
 }
 function paintMode(){
- $('modeNormal').style.background=advanced?'#e5e7eb':'#2563eb';
+ $('modeNormal').style.background=advanced?'#eef2ff':'linear-gradient(135deg,#3b82f6,#8b5cf6)';
  $('modeNormal').style.color=advanced?'#111827':'#fff';
- $('modeAdvanced').style.background=advanced?'#2563eb':'#e5e7eb';
+ $('modeAdvanced').style.background=advanced?'linear-gradient(135deg,#3b82f6,#8b5cf6)':'#eef2ff';
  $('modeAdvanced').style.color=advanced?'#fff':'#111827';
 }
 $('modeNormal').onclick=function(){advanced=false;localStorage.setItem('colorWordAdvanced','0');paintMode()};
