@@ -37,7 +37,7 @@ footer{text-align:center;color:#6b7280;font-size:.9rem;margin-top:16px}
 <section id="start" class="card">
 <p style="font-size:1.15rem;line-height:1.8"><strong>玩法：</strong>畫面會出現一個顏色字，但字的顏色和意思不一樣。請點選<strong>字的顏色</strong>，不要點字的意思！</p>
 <p style="line-height:1.7;color:#4b5563">Example: if you see <strong style="color:#3b82f6">紅</strong>, tap <strong>藍</strong> (blue), because the ink is blue.</p>
-<p style="line-height:1.7">⏱ 60 秒 · 答對得分 · 連續答對有連擊加分</p>
+<p style="line-height:1.7">⏱ 60 秒 · 答對得分 · 點得越快，速度獎勵越多 · 連續答對有連擊加分</p>
 <button class="primary" id="startBtn">開始遊戲 Start</button>
 </section>
 
@@ -73,11 +73,11 @@ var COLORS=[
  {name:'紫',en:'purple',hex:'#a855f7'},
  {name:'棕',en:'brown',hex:'#92400e'}
 ];
-var score=0,streak=0,bestStreak=0,correct=0,total=0,timeLeft=60,timer=null,answer=null,locked=false;
+var score=0,streak=0,bestStreak=0,correct=0,total=0,timeLeft=60,timer=null,answer=null,locked=false,shownAt=0,reactionTotal=0;
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function nextQuestion(){
- locked=false;
+ locked=false;shownAt=Date.now();
  var word=COLORS[Math.floor(Math.random()*COLORS.length)];
  var ink;
  do{ink=COLORS[Math.floor(Math.random()*COLORS.length)]}while(ink===word);
@@ -97,10 +97,12 @@ function nextQuestion(){
 function choose(c,btn){
  if(locked)return;locked=true;total++;
  var fb=$('feedback');
+ var reaction=(Date.now()-shownAt)/1000;
  if(c===answer){
-  correct++;streak++;bestStreak=Math.max(bestStreak,streak);
-  var pts=10+Math.min(streak-1,10)*2;score+=pts;
-  fb.textContent='✅ 答對了！+'+pts;fb.style.color='#15803d';
+  correct++;streak++;bestStreak=Math.max(bestStreak,streak);reactionTotal+=reaction;
+  var speedBonus=Math.max(0,Math.round(20*(1-reaction/3)));
+  var pts=10+speedBonus+Math.min(streak-1,10)*2;score+=pts;
+  fb.textContent='✅ 答對了！+'+pts+'（速度獎勵 +'+speedBonus+'，'+reaction.toFixed(2)+' 秒）';fb.style.color='#15803d';
   btn.style.background='#bbf7d0';
  }else{
   streak=0;
@@ -111,7 +113,7 @@ function choose(c,btn){
  setTimeout(nextQuestion,650);
 }
 function startGame(){
- score=0;streak=0;bestStreak=0;correct=0;total=0;timeLeft=60;
+ score=0;streak=0;bestStreak=0;correct=0;total=0;timeLeft=60;reactionTotal=0;
  $('score').textContent=0;$('streak').textContent=0;$('time').textContent=60;
  $('feedback').textContent='';
  $('start').classList.add('hidden');$('end').classList.add('hidden');$('game').classList.remove('hidden');
@@ -128,7 +130,8 @@ function endGame(){
  var acc=total?Math.round(correct/total*100):0;
  var best=Number(localStorage.getItem('colorWordBest')||0);
  if(score>best){best=score;localStorage.setItem('colorWordBest',best)}
- $('result').innerHTML='分數 Score：<strong>'+score+'</strong><br>答對 Correct：'+correct+' / '+total+'（'+acc+'%）<br>最高連擊 Best streak：'+bestStreak+'<br>最佳分數 Best score：'+best;
+ var avg=correct?(reactionTotal/correct).toFixed(2):'—';
+ $('result').innerHTML='分數 Score：<strong>'+score+'</strong><br>答對 Correct：'+correct+' / '+total+'（'+acc+'%）<br>平均反應 Average speed：'+avg+' 秒<br>最高連擊 Best streak：'+bestStreak+'<br>最佳分數 Best score：'+best;
 }
 $('startBtn').onclick=startGame;
 $('againBtn').onclick=startGame;
