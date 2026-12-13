@@ -41,9 +41,10 @@ footer{text-align:center;color:#9ca3af;font-size:.9rem;margin-top:18px}
 <p style="font-size:1.15rem;line-height:1.8"><strong>玩法：</strong>畫面會出現一個顏色字，但字的顏色和意思不一樣。請點選<strong>字的顏色</strong>，不要點字的意思！</p>
 <p style="line-height:1.7;color:#4b5563">Example: if you see <strong style="color:#3b82f6">紅</strong>, tap <strong>藍</strong> (blue), because the ink is blue.</p>
 <p style="line-height:1.7">🃏 每局 20 題 · 答對得分 · 點得越快，速度獎勵越多 · 連續答對有連擊加分</p>
-<div style="display:flex;gap:10px;margin:14px 0">
-<button class="secondary modeBtn" id="modeNormal" style="margin-top:0">基礎版<br><small>選項有顏色</small></button>
-<button class="secondary modeBtn" id="modeAdvanced" style="margin-top:0">進階版<br><small>選項只有文字</small></button>
+<div style="display:flex;gap:8px;margin:14px 0">
+<button class="secondary modeBtn" id="modeBasic" style="margin-top:0;padding:12px 4px">基本<br><small>4 選項・顏色提示</small></button>
+<button class="secondary modeBtn" id="modeAdv1" style="margin-top:0;padding:12px 4px">進階一<br><small>4 純文字選項</small></button>
+<button class="secondary modeBtn" id="modeAdv2" style="margin-top:0;padding:12px 4px">進階二<br><small>6 純文字選項</small></button>
 </div>
 <button class="primary" id="startBtn">開始遊戲 Start</button>
 </section>
@@ -80,7 +81,7 @@ var COLORS=[
  {name:'紫',en:'purple',hex:'#a855f7'},
  {name:'棕',en:'brown',hex:'#92400e'}
 ];
-var score=0,streak=0,bestStreak=0,correct=0,total=0,timer=null,answer=null,locked=false,shownAt=0,reactionTotal=0,TOTAL_CARDS=20,startedAt=0,advanced=localStorage.getItem('colorWordAdvanced')==='1';
+var score=0,streak=0,bestStreak=0,correct=0,total=0,timer=null,answer=null,locked=false,shownAt=0,reactionTotal=0,TOTAL_CARDS=20,startedAt=0,mode=localStorage.getItem('colorWordMode')||'basic';
 var $=function(id){return document.getElementById(id)};
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function nextQuestion(){
@@ -90,12 +91,13 @@ function nextQuestion(){
  do{ink=COLORS[Math.floor(Math.random()*COLORS.length)]}while(ink===word);
  answer=ink;
  var w=$('word');w.textContent=word.name;w.style.color=ink.hex;
- var options=shuffle([ink].concat(shuffle(COLORS.filter(function(c){return c!==ink})).slice(0,3)));
+ var optionCount=mode==='adv2'?6:4;
+ var options=shuffle([ink].concat(shuffle(COLORS.filter(function(c){return c!==ink})).slice(0,optionCount-1)));
  var box=$('choices');box.innerHTML='';
  options.forEach(function(c){
   var b=document.createElement('button');
   b.className='choice';b.style.background='#f8fafc';
-  b.innerHTML=advanced?c.name:'<span class="swatch" style="background:'+c.hex+'"></span>'+c.name;
+  b.innerHTML=mode==='basic'?'<span class="swatch" style="background:'+c.hex+'"></span>'+c.name:c.name;
   b.setAttribute('aria-label',c.name+' '+c.en);
   b.onclick=function(){choose(c,b)};
   box.appendChild(b);
@@ -136,13 +138,16 @@ function endGame(){
  $('result').innerHTML='分數 Score：<strong>'+score+'</strong><br>答對 Correct：'+correct+' / '+total+'（'+acc+'%）<br>平均反應 Average speed：'+avg+' 秒<br>總時間 Total time：'+elapsed+' 秒<br>最高連擊 Best streak：'+bestStreak+'<br>最佳分數 Best score：'+best;
 }
 function paintMode(){
- $('modeNormal').style.background=advanced?'#eef2ff':'linear-gradient(135deg,#3b82f6,#8b5cf6)';
- $('modeNormal').style.color=advanced?'#111827':'#fff';
- $('modeAdvanced').style.background=advanced?'linear-gradient(135deg,#3b82f6,#8b5cf6)':'#eef2ff';
- $('modeAdvanced').style.color=advanced?'#fff':'#111827';
+ [['modeBasic','basic'],['modeAdv1','adv1'],['modeAdv2','adv2']].forEach(function(pair){
+  var el=$(pair[0]),on=mode===pair[1];
+  el.style.background=on?'linear-gradient(135deg,#3b82f6,#8b5cf6)':'#eef2ff';
+  el.style.color=on?'#fff':'#111827';
+ });
 }
-$('modeNormal').onclick=function(){advanced=false;localStorage.setItem('colorWordAdvanced','0');paintMode()};
-$('modeAdvanced').onclick=function(){advanced=true;localStorage.setItem('colorWordAdvanced','1');paintMode()};
+function setMode(m){mode=m;localStorage.setItem('colorWordMode',m);paintMode()}
+$('modeBasic').onclick=function(){setMode('basic')};
+$('modeAdv1').onclick=function(){setMode('adv1')};
+$('modeAdv2').onclick=function(){setMode('adv2')};
 paintMode();
 $('startBtn').onclick=startGame;
 $('againBtn').onclick=startGame;
